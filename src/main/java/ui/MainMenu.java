@@ -1,23 +1,24 @@
 package ui;
 
-import database.StructureDB;
+import dtos.AutorDTO;
 import myLib.UserMethods;
+import services.AutorServices;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 
 public class MainMenu {
     private Scanner scanner = new Scanner(System.in);
     private boolean exitMenu = false;
-
+    AutorServices autorServices = new AutorServices();
 
     public void showMenu(){
         UserMethods userMethods = new UserMethods();
         do{
             userMethods.myPrinter("Elige una opción: ");
-            userMethods.myPrinter("1. Crear base de datos");
-            userMethods.myPrinter("2. Carga las nuevas obras del xml");
-            userMethods.myPrinter("3. Genera un json con las obras de un museo.");
-            userMethods.myPrinter("4. Autores del siglo XVI. ");
+            userMethods.myPrinter("1. Autores del siglo XV. ");
             userMethods.myPrinter("0. Exit.");
             processOption(requestOption());
         }while(!exitMenu);
@@ -32,13 +33,12 @@ public class MainMenu {
         switch(option){
             case "0" -> exitMenu = true;
             case "1" -> {
-                StructureDB structureDB = new StructureDB();
-                userMethods.myPrinter(structureDB.loadScript());
+                ArrayList<AutorDTO> autores = autorServices.autoresSigloXV();
+                for (AutorDTO autor : autores){
+                    userMethods.myPrinter(autor.getNombre()+" "+ autor.getApellidos());
+                }
             }
             case "2" -> {
-
-            }
-            case "3" -> {
 
             }
 

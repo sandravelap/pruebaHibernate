@@ -4,6 +4,17 @@
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
              version="3.2">
     <persistence-unit name="default">
+        <class>entities.Autor</class>
+        <class>entities.Museo</class>
+        <class>entities.Obra</class>
+        <properties>
+            <property name="hibernate.connection.url" value="jdbc:postgresql://localhost:5532/museos"/>
+            <property name="hibernate.connection.driver_class" value="org.postgresql.Driver"/>
+            <property name="hibernate.connection.username" value="postgres"/>
+            <property name="hibernate.connection.password" value="admin"/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+        </properties>
+
 
     </persistence-unit>
 </persistence>

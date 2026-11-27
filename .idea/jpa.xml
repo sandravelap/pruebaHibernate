@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JpaBuddyIdeaProjectConfig">
+    <option name="reLastEntityCreationPackage" value="src/main/java/entities" />
+    <option name="reverseEngineeringLastDbConnectionId" value="643e11d1-b5b8-4240-ac4d-6d81c076cd83" />
+  </component>
+  <component name="PersistenceUnitSettings">
+    <persistence-units>
+      <persistence-unit moduleName="pruebaHibernate" name="default" framework="JPA" ormUnit="pruebaHibernate:default" defaultDataSourceId="7cc5f663-5db5-426d-84bc-ec06f94d17d1">
+        <packages>
+          <package value="entities" />
+        </packages>
+      </persistence-unit>
+    </persistence-units>
+  </component>
+</project>
