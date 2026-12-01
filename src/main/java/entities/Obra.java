@@ -24,12 +24,12 @@ public class Obra {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.RESTRICT)
     @JoinColumn(name = "id_autor", nullable = false)
-    private Autor autor;
+    private Autor Autor;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.SET_NULL)
     @JoinColumn(name = "id_museo")
-    private Museo museo;
+    private Museo Museo;
 
     public Integer getId() {
         return id;
@@ -64,19 +64,19 @@ public class Obra {
     }
 
     public Autor getAutor() {
-        return autor;
+        return Autor;
     }
 
-    public void setAutor(Autor autor) {
-        this.autor = autor;
+    public void setAutor(Autor Autor) {
+        this.Autor = Autor;
     }
 
     public Museo getMuseo() {
-        return museo;
+        return Museo;
     }
 
-    public void setMuseo(Museo museo) {
-        this.museo = museo;
+    public void setMuseo(Museo Museo) {
+        this.Museo = Museo;
     }
 
 }

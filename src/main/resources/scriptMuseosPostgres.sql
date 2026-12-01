@@ -1,32 +1,29 @@
--- Activar el soporte de claves foráneas en SQLite (necesario en cada conexión)
-PRAGMA foreign_keys = ON;
-
 -- 1. Tabla de Museos
 CREATE TABLE IF NOT EXISTS museos (
-                                      id_museo INTEGER PRIMARY KEY AUTOINCREMENT,
-                                      nombre TEXT NOT NULL,
-                                      ciudad TEXT NOT NULL,
-                                      pais TEXT NOT NULL,
-                                      direccion TEXT,
+                                      id_museo INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                                      nombre VARCHAR(150) NOT NULL,
+                                      ciudad VARCHAR(100) NOT NULL,
+                                      pais VARCHAR(100) NOT NULL,
+                                      direccion VARCHAR(255),
                                       anio_fundacion INTEGER
 );
 
 -- 2. Tabla de Autores
 CREATE TABLE IF NOT EXISTS autores (
-                                       id_autor INTEGER PRIMARY KEY AUTOINCREMENT,
-                                       nombre TEXT NOT NULL,
-                                       apellidos TEXT NOT NULL,
-                                       nacionalidad TEXT,
-                                       fecha_nacimiento TEXT,
-                                       fecha_fallecimiento TEXT
+                                       id_autor INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                                       nombre VARCHAR(100) NOT NULL,
+                                       apellidos VARCHAR(150) NOT NULL,
+                                       nacionalidad VARCHAR(100),
+                                       fecha_nacimiento DATE,
+                                       fecha_fallecimiento DATE
 );
 
 -- 3. Tabla de Obras (relaciona Museos y Autores)
 CREATE TABLE IF NOT EXISTS obras (
-                                     id_obra INTEGER PRIMARY KEY AUTOINCREMENT,
-                                     titulo TEXT NOT NULL,
+                                     id_obra INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                                     titulo VARCHAR(200) NOT NULL,
                                      anio_creacion INTEGER,
-                                     tecnica TEXT,
+                                     tecnica VARCHAR(100),
                                      id_autor INTEGER NOT NULL,
                                      id_museo INTEGER,
 

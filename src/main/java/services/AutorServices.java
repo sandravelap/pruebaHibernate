@@ -14,11 +14,13 @@ public class AutorServices {
         ArrayList<AutorDTO> autores = new ArrayList<>();
         AutorDTO autorAux;
         AutorRepository autorRepository = new AutorRepository();
-        for (Autor autorDAO : autorRepository.autorBySiglo(15)){
+        // el repositorio me devuelve una lista de entities de Autor List<Autor>
+        //mapeo cada Autor de la entidad (base de datos) a un AutorDTO para el Front End
+        for (Autor autorEntity : autorRepository.autorBySiglo(15)){
             autorAux = new AutorDTO();
-            autorAux.setNombre(autorDAO.getNombre());
-            autorAux.setApellidos(autorDAO.getApellidos());
-            autorAux.setFechaNacimiento(Date.valueOf(autorDAO.getFechaNacimiento()));
+            autorAux.setNombre(autorEntity.getNombre());
+            autorAux.setApellidos(autorEntity.getApellidos());
+            autorAux.setFechaNacimiento(Date.valueOf(autorEntity.getFechaNacimiento()));
             autores.add(autorAux);
         }
         return autores;
