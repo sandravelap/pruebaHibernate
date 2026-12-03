@@ -1,11 +1,26 @@
 package repositories;
 
+import dataBase.EmfSingleton;
+import entities.Museo;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.RollbackException;
+
 public class MuseoRepository {
-    public boolean cambiarCiudadElPrado(String nuevaCiudad) {
+    EntityManagerFactory emf = EmfSingleton.getInstance().getEmf();
+
+    public boolean cambiarCiudadElPrado(String nuevaCiudad) throws RollbackException, Exception {
         boolean cambio = false;
-
-
-
+        EntityManager em = emf.createEntityManager();
+        //necesito comenzar la transacción antes de recuperar las entidades que voy a modificar
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+        Museo museoPrado = (Museo) em.createQuery("from Museo where nombre like 'Museo Nacional del Prado'").getSingleResult();
+        museoPrado.setCiudad(nuevaCiudad);
+        em.persist(museoPrado);
+        tx.commit();
+        cambio = true;
         return cambio;
     }
 }
