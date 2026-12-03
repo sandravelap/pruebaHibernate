@@ -24,7 +24,7 @@ public class MainMenu {
             userMethods.myPrinter("1. Autores del siglo XV. ");
             userMethods.myPrinter("2. Cambiar la ciudad de El Prado. ");
             userMethods.myPrinter("3. Insertar nuevo museo. ");
-            userMethods.myPrinter("4. Borrar el museo insertado.");
+            userMethods.myPrinter("4. Borrar el museo insertado con el id.");
             userMethods.myPrinter("0. Exit.");
             processOption(requestOption());
         } while (!exitMenu);
@@ -59,6 +59,9 @@ public class MainMenu {
                 nuevoMuseo.setCiudad(userMethods.requestString("Ciudad: "));
                 nuevoMuseo.setPais(userMethods.requestString("País: "));
                 userMethods.myPrinter(museoServices.crearMuseo(nuevoMuseo));
+            }
+            case "4" -> {
+                userMethods.myPrinter(museoServices.borrarMuseoById(userMethods.requestInteger("Introduce el id del museo: ")));
             }
             default -> userMethods.myPrinter("Wrong option.");
         }

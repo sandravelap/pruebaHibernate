@@ -45,4 +45,19 @@ public class MuseoServices {
         }
         return respuesta;
     }
+
+    public String borrarMuseoById(Integer idMuseo) {
+        MuseoRepository museoRepository = new MuseoRepository();
+        String respuesta="";
+        try {
+            if(museoRepository.borrarMuseobyId(idMuseo)){
+                respuesta="Museo borrado";
+            }else{
+                respuesta ="El museo indicado no existe";
+            }
+        } catch (Exception e) {
+            respuesta = "Algo ha pasado: " + e.getMessage();
+        }
+        return respuesta;
+    }
 }

@@ -34,4 +34,19 @@ public class MuseoRepository {
         tx.commit();
         em.close();
     }
+
+    public boolean borrarMuseobyId(Integer idMuseo) throws Exception{
+        boolean borrarOK= false;
+        EntityManager em = emf.createEntityManager();
+        Museo museoEntity = em.find(Museo.class, idMuseo);
+        if (museoEntity !=null){
+            EntityTransaction tx = em.getTransaction();
+            tx.begin();
+            em.remove(museoEntity);
+            tx.commit();
+            borrarOK= true;
+        }
+        em.close();
+        return borrarOK;
+    }
 }
