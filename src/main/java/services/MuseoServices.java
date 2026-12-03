@@ -1,5 +1,7 @@
 package services;
 
+import dtos.MuseoDTO;
+import entities.Museo;
 import jakarta.persistence.RollbackException;
 import repositories.MuseoRepository;
 
@@ -19,6 +21,27 @@ public class MuseoServices {
         }
         catch (Exception e) {
             respuesta = "no se ha podido hacer la actualización " + e.getMessage();
+        }
+        return respuesta;
+    }
+
+    public String crearMuseo(MuseoDTO nuevoMuseo) {
+        MuseoRepository museoRepository = new MuseoRepository();
+        String respuesta ="";
+        //transformamos el museodto en entity:
+        Museo museoEntity = new Museo();
+        museoEntity.setNombre(nuevoMuseo.getNombre());
+        museoEntity.setCiudad(nuevoMuseo.getCiudad());
+        museoEntity.setPais(nuevoMuseo.getPais());
+        //se lo paso al repositorio para que lo persista
+        try {
+            museoRepository.insertMuseo(museoEntity);
+            respuesta = "Museo insertado";
+        } catch (RollbackException re){
+            respuesta = "Rollback";
+        }
+        catch (Exception e) {
+            respuesta = "Algo ha ido mal: " +e.getMessage();
         }
         return respuesta;
     }

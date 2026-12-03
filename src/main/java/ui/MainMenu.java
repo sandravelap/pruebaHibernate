@@ -1,6 +1,7 @@
 package ui;
 
 import dtos.AutorDTO;
+import dtos.MuseoDTO;
 import myLib.UserMethods;
 import services.AutorServices;
 import services.MuseoServices;
@@ -48,6 +49,16 @@ public class MainMenu {
                 String nuevaCiudad = userMethods.requestString("Nueva ciudad del museo del Prado");
                 String respuesta = museoServices.cambiarCiudadPrado(nuevaCiudad);
                 userMethods.myPrinter(respuesta);
+            }
+            case "3" -> {
+                //utilizamos MuseoDTO, que no tiene por qué ser igual que la Entity correspondiente
+                //independizo la interfaz con el usuario de la interfaz con la base de datos
+                //vamos a pedir solo nombre ciudad y país, que son los no nullables según la BD
+                MuseoDTO nuevoMuseo = new MuseoDTO();
+                nuevoMuseo.setNombre(userMethods.requestString("Nombre del nuevo museo: "));
+                nuevoMuseo.setCiudad(userMethods.requestString("Ciudad: "));
+                nuevoMuseo.setPais(userMethods.requestString("País: "));
+                userMethods.myPrinter(museoServices.crearMuseo(nuevoMuseo));
             }
             default -> userMethods.myPrinter("Wrong option.");
         }

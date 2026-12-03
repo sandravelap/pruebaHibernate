@@ -20,7 +20,18 @@ public class MuseoRepository {
         museoPrado.setCiudad(nuevaCiudad);
         em.persist(museoPrado);
         tx.commit();
+        em.close();
         cambio = true;
         return cambio;
+    }
+
+    public void insertMuseo(Museo museoEntity) throws RollbackException, Exception{
+        EntityManager em = emf.createEntityManager();
+        //para insertar necesito transaction
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+        em.persist(museoEntity);
+        tx.commit();
+        em.close();
     }
 }
